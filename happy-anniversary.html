@@ -25,6 +25,37 @@ button{font:700 17px 'Nunito Sans',system-ui,sans-serif;cursor:pointer}
 
 #music{position:fixed;z-index:20;right:16px;top:16px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--pale);color:var(--wine);font-size:15px;box-shadow:0 4px 18px #2c0a1840}
 
+html.intro{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 62%,#8a2446,#4d0f26 62%);color:var(--pale);overflow:hidden;transition:opacity .9s,transform .9s}
+#intro.bye{opacity:0;transform:scale(1.08);pointer-events:none}
+#skip{position:absolute;z-index:3;left:12px;top:12px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--pale);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:680px;margin:auto;padding:70px 26px 40px;cursor:pointer;transition:opacity .6s}
+#lines p{margin:0;text-wrap:pretty;font-size:clamp(20px,2.6vw,27px);line-height:1.4;opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
+#lines p:first-child{font:400 clamp(46px,8vw,78px)/1.05 Gloock,Georgia,serif}
+#lines p.on,#lines .btn.on{opacity:1;transform:none;visibility:visible}
+#lines .btn{align-self:flex-start;margin-top:10px;opacity:0;visibility:hidden;transition:opacity .9s;background:var(--pink);color:var(--ink)}
+#party{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:62px 16px 26px}
+#say{margin:0 0 8px;text-align:center;min-height:2.2em;font:400 clamp(28px,4.6vw,46px)/1.1 Gloock,Georgia,serif;text-wrap:balance}
+#cake,#cake:focus-visible{outline:none}
+#cake{flex:1;min-height:0;width:100%;max-width:720px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
+#party .btn{background:var(--pink);color:var(--ink);visibility:hidden}#party .btn.on{visibility:visible;animation:pop .5s both}
+#cake [id],#cake .pop{transform-box:view-box}
+#cake .ready{cursor:pointer}
+.stand{animation:up3 .7s cubic-bezier(.2,.8,.3,1) both}
+#whole>.base{animation:drop .9s .5s cubic-bezier(.3,1.5,.5,1) both}
+#cake .pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s both cubic-bezier(.3,1.8,.5,1)}
+#flame{transform-box:fill-box!important;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+#candle.out #flame,#candle.out #halo{display:none}#smoke{opacity:0}
+#candle.out #smoke{animation:smoke 1.8s ease-out both}
+#knife{opacity:0;transition:opacity .4s}#knife.on{opacity:1}#knife.hint{animation:saw 1.3s ease-in-out infinite}
+#slice{transition:transform 1s cubic-bezier(.5,0,.3,1)}#slice.away{transform:translate(-40px,176px)}
+#slice.turn{transform:translate(260px,176px) scaleX(0);transition:transform .3s ease-in}
+#side{transform-origin:300px 560px;transform:scaleX(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}#side.on{transform:none}
+.heart{position:absolute;left:50%;top:56%;width:20px;height:20px;pointer-events:none}
+@keyframes up3{from{transform:translateY(300px);opacity:0}}@keyframes drop{from{transform:translateY(-560px)}}
+@keyframes pop{from{transform:scale(0)}}@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.14) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.8}100%{opacity:0;transform:translateY(-70px)}}@keyframes saw{50%{transform:translateY(22px)}}
+
 .hero{height:100svh;min-height:600px;padding:0;overflow:hidden;background:var(--wine)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}
 .hero::after{content:"";position:absolute;inset:52% 0 0;background:linear-gradient(#4d0f2600,#4d0f26d0 60%,#4d0f26)}
@@ -123,6 +154,24 @@ dialog p{font:400 28px/1.3 Gloock,Georgia,serif;margin-bottom:26px}dialog :focus
 </style>
 </head>
 <body>
+<div id="intro" role="dialog" aria-modal="true" aria-label="A message and a cake for Koms" hidden>
+  <button id="skip">Skip to the page</button>
+  <div id="lines">
+    <!-- OPENING LINES: they appear one by one -->
+    <p>Hey Koms,</p>
+    <p>You’re at home right now, so I can’t turn up at your door with a cake and a bouquet.</p>
+    <p>(I know, I know. You don’t even like flowers, because they wilt.)</p>
+    <p>So here’s a virtual cake instead, and you get to cut it!</p>
+    <p>The real cake and your cutu gifts are coming the moment you’re back at the hostel. Come back soon 😔</p>
+    <button class="btn" id="bring">Bring out the cake</button>
+  </div>
+  <div id="party" hidden>
+    <p id="say" aria-live="polite">Make a wish, then tap the candle</p>
+    <svg id="cake" viewBox="0 0 600 690" role="button" tabindex="0" aria-label="Anniversary cake. Press Enter to blow out the candle, then again to cut it"></svg>
+    <button class="btn" id="enter">There’s more for you</button>
+  </div>
+</div>
+<script>document.getElementById('intro').hidden=false;document.documentElement.classList.add('intro')</script>
 <button id="music" aria-pressed="false">Play music</button>
 <audio id="song" src="https://ilovekoms.me/background_music.mp3" preload="none" loop></audio>
 <main>
@@ -184,7 +233,7 @@ dialog p{font:400 28px/1.3 Gloock,Georgia,serif;margin-bottom:26px}dialog :focus
 <section class="sorry">
   <div><h2>I’m sorry about our first date, Koms</h2>
   <p>I turned up empty-handed, and I ruined a day that should have felt special for you. That was my mistake. You deserved better from me, and I’m truly sorry.</p>
-  <p>I love you so much, and I want you to feel it in the little things too. So here are the flowers I should have been holding when I saw you.</p></div>
+  <p>I love you so much, and I want you to feel it in the little things too. So here’s the bouquet I should have been holding when I saw you. I made it the kind that never wilts.</p></div>
   <svg viewBox="0 0 600 760" role="img" aria-label="A bouquet of pink, lilac, red and white peonies"><defs><symbol id="peony" viewBox="-70 -70 140 140" overflow="visible"><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(0) scale(1.08)" fill="var(--a2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(40) scale(1.08)" fill="var(--a)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(80) scale(1.08)" fill="var(--a2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(120) scale(1.08)" fill="var(--a)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(160) scale(1.08)" fill="var(--a2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(200) scale(1.08)" fill="var(--a)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(240) scale(1.08)" fill="var(--a2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(280) scale(1.08)" fill="var(--a)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(320) scale(1.08)" fill="var(--a2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(20) scale(0.8)" fill="var(--b2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(71) scale(0.8)" fill="var(--b)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(123) scale(0.8)" fill="var(--b2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(174) scale(0.8)" fill="var(--b)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(226) scale(0.8)" fill="var(--b2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(277) scale(0.8)" fill="var(--b)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(329) scale(0.8)" fill="var(--b2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(8) scale(0.54)" fill="var(--c2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(80) scale(0.54)" fill="var(--c)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(152) scale(0.54)" fill="var(--c2)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(224) scale(0.54)" fill="var(--c)"/><path d="M0 6C-36-14-34-64-8-62Q0-56 8-62C34-64 36-14 0 6z" transform="rotate(296) scale(0.54)" fill="var(--c2)"/><circle r="9" fill="var(--c2)"/></symbol></defs>
 <path d="M50 330L300 250 550 330 350 640H250z" fill="#e9c3ae"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(190 250) rotate(-52)" fill="#2f6b4a"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(170 200) rotate(-24)" fill="#3f8159"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(300 150) rotate(-8)" fill="#2f6b4a"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(370 150) rotate(20)" fill="#3f8159"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(430 220) rotate(42)" fill="#2f6b4a"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(460 310) rotate(72)" fill="#3f8159"/><path d="M0 0C-34-50-26-120 0-160C26-120 34-50 0 0z" transform="translate(140 320) rotate(-78)" fill="#3f8159"/><use href="#peony" x="105" y="95" width="150" height="150" style="--a:#a583cf;--a2:#9873c5;--b:#c0a3e2;--b2:#b394d9;--c:#e2d1f5;--c2:#d3bcee"/><use href="#peony" x="220" y="25" width="160" height="160" style="--a:#ee8fa5;--a2:#e57d96;--b:#f7b0bf;--b2:#f39fb1;--c:#ffd9df;--c2:#fbc6d0"/><use href="#peony" x="350" y="90" width="150" height="150" style="--a:#ffe3d6;--a2:#fbd3c4;--b:#fff3ec;--b2:#ffeadf;--c:#fffaf6;--c2:#ffd98a"/><use href="#peony" x="40" y="205" width="140" height="140" style="--a:#ffe3d6;--a2:#fbd3c4;--b:#fff3ec;--b2:#ffeadf;--c:#fffaf6;--c2:#ffd98a"/><use href="#peony" x="422" y="208" width="145" height="145" style="--a:#a583cf;--a2:#9873c5;--b:#c0a3e2;--b2:#b394d9;--c:#e2d1f5;--c2:#d3bcee"/><use href="#peony" x="152" y="168" width="175" height="175" style="--a:#a3213f;--a2:#8f1935;--b:#c63a56;--b2:#b52e4a;--c:#e8707f;--c2:#d95468"/><use href="#peony" x="288" y="182" width="175" height="175" style="--a:#ee8fa5;--a2:#e57d96;--b:#f7b0bf;--b2:#f39fb1;--c:#ffd9df;--c2:#fbc6d0"/><use href="#peony" x="95" y="290" width="150" height="150" style="--a:#ee8fa5;--a2:#e57d96;--b:#f7b0bf;--b2:#f39fb1;--c:#ffd9df;--c2:#fbc6d0"/><use href="#peony" x="365" y="300" width="150" height="150" style="--a:#a3213f;--a2:#8f1935;--b:#c63a56;--b2:#b52e4a;--c:#e8707f;--c2:#d95468"/><use href="#peony" x="222" y="292" width="165" height="165" style="--a:#a583cf;--a2:#9873c5;--b:#c0a3e2;--b2:#b394d9;--c:#e2d1f5;--c2:#d3bcee"/>
 <path d="M44 345Q170 470 300 470T556 345L352 640H248z" fill="#fff3ec"/><path d="M556 345Q470 440 372 462L300 640h52z" fill="#f6d9ca"/><path d="M44 345Q120 430 214 458L300 640h-52z" fill="#ffe7db"/>
@@ -239,6 +288,71 @@ const notes = [
 ];
 /* ====================== */
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* opening lines */
+const root = document.documentElement, intro = $('intro'), page = document.querySelector('main'), wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
+page.inert = true; scrollTo(0, 0);
+const leave = () => { if (intro.classList.contains('bye')) return; intro.classList.add('bye'); root.classList.remove('intro'); page.inert = false; scrollTo(0, 0); setTimeout(() => { intro.hidden = true; }, 950); };
+$('skip').onclick = $('enter').onclick = leave;
+const ls = [...$('lines').querySelectorAll('p')]; let li = 0, lt = 0;
+const line = () => {
+  clearTimeout(lt);
+  if (li < ls.length) { ls[li].classList.add('on'); lt = setTimeout(line, li ? 1300 + ls[li].textContent.length * 26 : 1500); li++; }
+  else $('bring').classList.add('on');
+};
+lt = setTimeout(line, 500); $('lines').onclick = e => { if (e.target !== $('bring')) line(); };
+
+/* the cake: a round cake drawn from angles, so the slice really fits its gap */
+const X = 300, T = 275, H = 150, RX = 200, RY = 62, A = 55, B = 102, rad = Math.PI / 180;
+const pt = (a, v, k = 1) => [X + RX * k * Math.cos(a * rad), v + RY * k * Math.sin(a * rad)];
+const poly = (ps, f) => `<path d="M${ps.map(q => q.map(n => n.toFixed(1)).join(' ')).join('L')}Z" fill="${f}"/>`;
+const arc = (a, b, v) => { const o = []; for (let i = 0; i <= 90; i++) { const t = a + (b - a) * i / 90; o.push(pt(t, typeof v === 'function' ? v(t) : v)); } return o; };
+const wall = (a, b, v0, v1, f) => poly([...arc(a, b, v0), ...arc(b, a, v1)], f);
+const drip = a => T + 20 + 34 * (.5 + .5 * Math.cos(a * 16 * rad)) ** 2 * (.6 + .4 * Math.sin(a * 3.1 * rad + 1));
+const berry = (x, v, k = 1) => `<g transform="translate(${x.toFixed(1)} ${v.toFixed(1)}) scale(${k})"><path d="M-14-30C-20-14-8 0 0 2 8 0 20-14 14-30 6-37-6-37-14-30z" fill="#d9263f"/><path d="M4-34q12 0 11 10-2 18-15 26 8-18 4-36z" fill="#b01431"/><path d="M0-32l-13-5 9-1-1-8 6 6 7-5-1 8 8 1z" fill="#4c9a54"/><g fill="#ffd9a0"><circle cx="-7" cy="-22" r="1.4"/><circle cx="1" cy="-17" r="1.4"/><circle cx="-4" cy="-10" r="1.4"/><circle cx="8" cy="-23" r="1.4"/></g></g>`;
+const swirl = (x, v, i) => `<g class="pop" style="animation-delay:${1.3 + i * .05}s"><g transform="translate(${x.toFixed(1)} ${v.toFixed(1)})"><ellipse rx="24" ry="11" fill="#f3cfc0"/><ellipse cy="-7" rx="19" ry="10" fill="#ffe6db"/><ellipse cy="-14" rx="12" ry="8" fill="#fff6f0"/></g>${i % 2 ? berry(x, v - 14, .82) : `<circle cx="${x.toFixed(1)}" cy="${(v - 23).toFixed(1)}" r="6" fill="#fff"/>`}</g>`;
+const pearls = (a, b) => { let o = ''; for (let t = a; t < b; t += 6.7) { const [x, v] = pt(t + 3.3, T + H); o += `<circle cx="${x.toFixed(1)}" cy="${(v - 3).toFixed(1)}" r="10" fill="#f3cfc0"/><circle cx="${(x - 1.5).toFixed(1)}" cy="${(v - 5).toFixed(1)}" r="8" fill="#fff3ec"/>`; } return o; };
+const tops = []; for (let i = 0; i < 14; i++) tops.push(-90 + (i + .5) * 360 / 14);
+const inCut = t => { const a = (t + 360) % 360; return a > A && a < B; };
+const swirls = f => tops.map((t, i) => [t, i]).filter(([t]) => f(t)).sort((a, b) => Math.sin(a[0] * rad) - Math.sin(b[0] * rad)).map(([t, i]) => { const [x, v] = pt(t, T, .84); return swirl(x, v, i); }).join('');
+const LAY = [[0, .07, '#6b1530'], [.07, .3, '#b3263f'], [.3, .38, '#fff3ec'], [.38, .62, '#b3263f'], [.62, .7, '#fff3ec'], [.7, 1, '#b3263f']];
+const face = (a, dim) => { const [x, v] = pt(a, T); return LAY.map(([p, q, c]) => poly([[X, T + H * p], [x, v + H * p], [x, v + H * q], [X, T + H * q]], c)).join('') + poly([[X, T], [x, v], [x, v + H], [X, T + H]], dim) + poly([[x, v], [x + (X - x) * .05, v + (T - v) * .05], [x + (X - x) * .05, v + (T - v) * .05 + H], [x, v + H]], '#f59ab0'); };
+const skin = (a, b) => wall(a, b, T, T + H, 'url(#ck)') + wall(a, b, T, drip, '#6b1530') + pearls(a, b);
+$('cake').innerHTML = `<defs><linearGradient id="ck" gradientUnits="userSpaceOnUse" x1="100" x2="500"><stop stop-color="#ffc4d0"/><stop offset=".35" stop-color="#ffb0c1"/><stop offset="1" stop-color="#db7390"/></linearGradient><linearGradient id="bl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient><radialGradient id="ha"><stop stop-color="#ffe7a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient></defs>
+<g class="stand"><ellipse cx="300" cy="540" rx="150" ry="30" fill="#2c0a18" opacity=".45"/><path d="M262 440h76q-4 50 44 84 6 18-82 18t-82-18q48-34 44-84z" fill="#d9e4f7"/><path d="M310 440h28q-4 50 44 84 6 18-72 18z" fill="#aebedd"/><path d="M42 432a258 76 0 0 0 516 0v14a258 76 0 0 1-516 0z" fill="#aebedd"/><ellipse cx="300" cy="432" rx="258" ry="76" fill="#eef4ff"/><ellipse cx="300" cy="434" rx="222" ry="66" fill="#cbd8ef"/></g>
+<g id="whole"><g class="base">${skin(0, 180)}<ellipse cx="300" cy="${T}" rx="${RX}" ry="${RY}" fill="#7d1b39"/><ellipse cx="292" cy="${T - 3}" rx="176" ry="50" fill="#8d2445"/></g>
+<g id="gap" visibility="hidden">${poly([[X, T + H], ...arc(A, B, T + H)], '#cbd8ef')}${face(B, '#2c0a1833')}${face(A, '#2c0a1800')}</g>
+${swirls(t => !inCut(t) && Math.sin(t * rad) < 0)}
+<g id="candle"><circle id="halo" cx="300" cy="128" r="120" fill="url(#ha)" class="pop" style="animation-delay:2.2s"/><g class="pop" style="animation-delay:2.05s"><path d="M280 178l26-18h12v106h-24v-74l-14 8z" fill="#fff3ec"/><path d="M308 160h10v106h-10z" fill="#f5b3c0"/><path d="M294 212l24-12v12l-24 12zM294 240l24-12v12l-24 12z" fill="#d9263f"/><path d="M307 161v-12" stroke="#2c0a18" stroke-width="3"/></g><g class="pop" style="animation-delay:2.3s"><g id="flame"><path d="M307 100c18 20 20 50 0 52-20-2-18-32 0-52z" fill="#ff9a3c"/><path d="M307 122c9 11 10 27 0 28-10-1-9-17 0-28z" fill="#fff2b0"/></g></g><path id="smoke" d="M307 146q-12-14 0-28t0-30" fill="none" stroke="#f3dfe2" stroke-width="5" stroke-linecap="round"/></g>
+${swirls(t => !inCut(t) && Math.sin(t * rad) >= 0)}<g id="cuttop">${swirls(inCut)}</g></g>
+<g id="slice" visibility="hidden">${skin(A, B)}${poly([[X, T], ...arc(A, B, T)], '#8d2445')}${swirls(inCut).replace(/class="pop" style="[^"]*"/g, '')}</g>
+<g id="side"><ellipse cx="300" cy="628" rx="170" ry="34" fill="#aebedd"/><ellipse cx="300" cy="622" rx="170" ry="34" fill="#eef4ff"/><ellipse cx="300" cy="622" rx="140" ry="25" fill="#cbd8ef"/>${LAY.map(([p, q, c]) => poly([[180, 510 + 100 * p], [400, 530 + 100 * p], [400, 530 + 100 * q], [180, 510 + 100 * q]], c)).join('')}<path d="M400 530Q440 500 388 468V560L400 630Q440 604 434 500z" fill="#db7390"/><path d="M400 530Q436 504 422 484V584Q420 612 400 630z" fill="#ff9fb4"/><path d="M180 510L388 468Q440 496 400 530z" fill="#8d2445"/><path d="M180 510L400 530v14q-12 22-24 0-14-8-26-2-14 26-28-2-16-6-28-2-14 18-26-2-14-6-28-3-14 14-24-4-18-6-36-5z" fill="#6b1530"/>${swirl(362, 502, 1).replace('class="pop"', '')}</g>
+<g id="knife"><g transform="translate(0 150)"><path d="M210 40Q214 8 262 4H438V40z" fill="url(#bl)"/><path d="M210 40h228v-5H214z" fill="#fff"/><rect x="434" y="-2" width="16" height="46" rx="4" fill="#d9a441"/><path d="M450 4h108q22 0 22 19t-22 17H450z" fill="#4a2030"/><path d="M450 4h108q14 0 19 9H450z" fill="#6d3448"/><g fill="#d9a441"><circle cx="480" cy="22" r="4"/><circle cx="515" cy="22" r="4"/><circle cx="550" cy="22" r="4"/></g></g></g>`;
+
+let stage = 'idle', ky = null, kp = 0;
+$('bring').onclick = async () => { $('lines').style.opacity = 0; await wait(550); $('lines').hidden = true; $('party').hidden = false; $('cake').focus({ preventScroll: true }); await wait(2500); stage = 'candle'; };
+const blow = async () => {
+  stage = 'wait'; $('candle').classList.add('out'); $('say').textContent = 'Wish made. No telling!'; await wait(1500);
+  $('say').textContent = 'Now slide the knife down to cut it'; $('knife').classList.add('on', 'hint'); stage = 'knife';
+};
+const setK = v => { kp = Math.max(0, Math.min(1, v)); $('knife').style.transform = `translateY(${kp * 235}px)`; };
+const hearts = () => { if (calm) return; for (let i = 0; i < 46; i++) {
+  const s = document.createElement('span'); s.className = 'heart';
+  s.innerHTML = `<svg viewBox="0 0 20 20"><path d="M10 18C-4 8 3 0 10 6 17 0 24 8 10 18z" fill="${['#f7b6c0', '#ffd257', '#fff3ec', '#8fb9ec', '#ff8068'][i % 5]}"/></svg>`; intro.append(s);
+  const a = Math.random() * 6.283, r = 140 + Math.random() * 280, x = Math.cos(a) * r, v = Math.sin(a) * r - 160, z = .7 + Math.random() * 1.3;
+  s.animate([{ transform: 'translate(-50%,0) scale(0)', opacity: 1 }, { transform: `translate(${x}px,${v}px) scale(${z}) rotate(${x}deg)`, opacity: 1, offset: .45, easing: 'ease-in' }, { transform: `translate(${x * 1.15}px,${v + 460}px) scale(${z}) rotate(${x * 2}deg)`, opacity: 0 }], { duration: 2200 + Math.random() * 1400, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => s.remove(); } };
+const cut = async () => {
+  if (stage !== 'knife') return; stage = 'done'; setK(1);
+  $('cuttop').style.display = 'none'; $('gap').setAttribute('visibility', 'visible'); $('slice').setAttribute('visibility', 'visible'); hearts();
+  await wait(250); $('knife').classList.remove('on'); $('slice').classList.add('away'); $('say').textContent = 'Happy first anniversary, Koms!';
+  await wait(1050); $('slice').classList.add('turn'); await wait(300); $('slice').setAttribute('visibility', 'hidden'); $('side').classList.add('on');
+  await wait(1300); $('say').textContent = 'First slice is yours, always'; $('enter').classList.add('on');
+};
+const auto = () => { const b = performance.now(), from = kp; $('knife').classList.remove('hint'); const go = t => { const q = calm ? 1 : Math.min(1, Math.max(0, (t - b) / 650)); setK(from + (1 - from) * q); q < 1 ? requestAnimationFrame(go) : cut(); }; requestAnimationFrame(go); };
+$('cake').onpointerdown = e => { if (stage === 'candle') return blow(); if (stage !== 'knife') return; ky = e.clientY; $('cake').setPointerCapture(e.pointerId); $('knife').classList.remove('hint'); };
+$('cake').onpointermove = e => { if (ky === null || stage !== 'knife') return; const k = 690 / $('cake').getBoundingClientRect().height; setK((e.clientY - ky) * k / 235); if (kp >= 1) { ky = null; cut(); } };
+$('cake').onpointerup = $('cake').onpointercancel = () => { if (ky === null) return; ky = null; if (stage === 'knife') auto(); };
+$('cake').onkeydown = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (stage === 'candle') blow(); else if (stage === 'knife') auto(); };
 
 /* music */
 const song = $('song'), mb = $('music');
