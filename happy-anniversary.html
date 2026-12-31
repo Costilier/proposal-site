@@ -32,6 +32,7 @@ html.intro{overflow:hidden}
 #lines{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:22px;max-width:680px;margin:auto;padding:70px 26px 40px;cursor:pointer;transition:opacity .6s}
 #lines p{margin:0;text-wrap:pretty;font-size:clamp(20px,2.6vw,27px);line-height:1.4;opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
 #lines p:first-child{font:400 clamp(46px,8vw,78px)/1.05 Gloock,Georgia,serif}
+@media(max-height:760px){#lines{gap:12px;padding:58px 26px 20px}#lines p{font-size:clamp(17px,2.4vw,22px);line-height:1.35}#lines p:first-child{font-size:42px}#lines .btn{margin-top:4px}}
 #lines p.on,#lines .btn.on{opacity:1;transform:none;visibility:visible}
 #lines .btn{align-self:flex-start;margin-top:10px;opacity:0;visibility:hidden;transition:opacity .9s;background:var(--pink);color:var(--ink)}
 #party{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:62px 16px 26px}
@@ -159,8 +160,9 @@ dialog p{font:400 28px/1.3 Gloock,Georgia,serif;margin-bottom:26px}dialog :focus
   <div id="lines">
     <!-- OPENING LINES: they appear one by one -->
     <p>Hey Koms,</p>
-    <p>You’re at home right now, so I can’t turn up at your door with a cake and a bouquet.</p>
-    <p>(I know, I know. You don’t even like flowers, because they wilt.)</p>
+    <p>I wanted to get a cake and a bouquet delivered to your home today. I really did.</p>
+    <p>But your parents are strict, so I can’t send anything, and I can’t come to you either.</p>
+    <p>(And I know, you don’t even like flowers, because they wilt.)</p>
     <p>So here’s a virtual cake instead, and you get to cut it!</p>
     <p>The real cake and your cutu gifts are coming the moment you’re back at the hostel. Come back soon 😔</p>
     <button class="btn" id="bring">Bring out the cake</button>
